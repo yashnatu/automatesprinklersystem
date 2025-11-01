@@ -1,0 +1,66 @@
+# Sprinkler System Configuration
+
+# Weather thresholds for optimization
+weather_thresholds:
+  # Skip watering if precipitation probability is above this percentage
+  rain_probability_skip: 70
+  
+  # Skip watering if it rained this much in last 24 hours (mm)
+  recent_rain_skip: 5
+  
+  # Skip watering if temperature is below this (Celsius)
+  min_temperature: 10
+  
+  # Skip watering if wind speed is above this (m/s)
+  max_wind_speed: 8
+  
+  # Reduce watering duration based on humidity (%)
+  high_humidity_threshold: 80
+  low_humidity_threshold: 30
+
+# Watering zones configuration
+zones:
+  - name: "Front Lawn"
+    id: 1
+    base_duration: 20  # minutes
+    schedule:
+      - time: "06:00"
+        days: ["Monday", "Wednesday", "Friday"]
+    soil_type: "loam"  # clay, loam, sandy
+    plant_type: "grass"  # grass, garden, shrubs, trees
+    
+  - name: "Back Garden"
+    id: 2
+    base_duration: 15
+    schedule:
+      - time: "06:30"
+        days: ["Monday", "Thursday", "Saturday"]
+    soil_type: "loam"
+    plant_type: "garden"
+    
+  - name: "Side Yard"
+    id: 3
+    base_duration: 10
+    schedule:
+      - time: "07:00"
+        days: ["Tuesday", "Friday"]
+    soil_type: "sandy"
+    plant_type: "shrubs"
+
+# Seasonal adjustments (multiplier for base duration)
+seasonal_adjustments:
+  spring: 0.8
+  summer: 1.2
+  fall: 0.7
+  winter: 0.3
+
+# Water efficiency settings
+efficiency:
+  # Adjust based on evapotranspiration
+  use_et_calculation: true
+  
+  # Water saving mode (reduces all durations by this factor)
+  water_saving_mode: false
+  water_saving_factor: 0.85
+
+
